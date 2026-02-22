@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - SmartShop{% endblock %}
+
+{% block content %}
+    <h2>Bienvenido a SmartShop</h2>
+    <p>Este es el inicio de tu proyecto Flask.</p>
+    {% if 'usuario' in session %}
+        <p>Estás logueado como: <strong>{{ session.usuario }}</strong></p>
+    {% else %}
+        <p>Por favor <a href="{{ url_for('login') }}">inicia sesión</a> para ver más contenido.</p>
+    {% endif %}
+{% endblock %}
